@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3e9">
+  <meta name="description" content="Dokumentasi singkat proyek Smart Car Rendang: mobil robot berbasis ESP32 yang dikendalikan lewat Bluetooth.">
+  <title>Smart Car Rendang — Dokumentasi Proyek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#ringkasan">Lewati ke isi</a>
+  <header class="topbar" id="atas">
+    <a class="brand" href="#atas"><span class="brand-icon">R</span><span><strong>Smart Car Rendang</strong><small>CATATAN PROYEK</small></span></a>
+    <div class="top-actions"><a class="repo-top" href="https://docs.google.com/document/d/1GoSoSdhn3lzpjj8oCPJ9NL4qwNMFkeG-/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Buka laporan ↗</a><button class="print-button" id="print-button" type="button">Cetak</button></div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">KARYA / ROBOTIKA</p>
+        <h1 id="hero-title">Smart Car<br><em>Rendang.</em></h1>
+        <p class="hero-lead">Mobil robot berbasis ESP32 yang dikendalikan dari smartphone lewat Bluetooth, lengkap dengan aplikasi remote buatan sendiri.</p>
+        <a class="primary-link" href="#ringkasan">Jelajahi dokumentasi <span>↓</span></a>
+        <p class="hero-meta">PROYEK ROBOT · ESP32 · BLUETOOTH</p>
+      </div>
+      <div class="flow-card" aria-label="Diagram alur perintah smart car lewat Bluetooth">
+        <div class="flow-head"><span>ALUR PERINTAH / 01</span><span>RENDANG</span></div>
+        <div class="flow-line"></div>
+        <div class="flow-nodes flow-four"><div class="flow-node"><span>01 · HP</span><strong>Aplikasi remote</strong></div><span class="flow-arrow">→</span><div class="flow-node node-main"><span>02 · BLUETOOTH</span><strong>ESP32</strong></div><span class="flow-arrow">→</span><div class="flow-node"><span>03</span><strong>TB6612FNG</strong></div><span class="flow-arrow">→</span><div class="flow-node"><span>04</span><strong>Motor DC</strong></div></div>
+        <div class="flow-tags"><span>F MAJU</span><span>B MUNDUR</span><span>L KIRI</span><span>R KANAN</span><span>S BERHENTI</span><span>W LAMPU</span></div>
+        <p class="flow-caption">ALUR PERINTAH · BLUETOOTH LANGSUNG ANTARA HP DAN ESP32, TANPA INTERNET</p>
+      </div>
+    </section>
+
+    <div class="doc-layout" id="isi">
+      <div class="sections">
+        <article class="doc-section" id="ringkasan">
+          <div class="section-index"><span>01</span><small>GAMBARAN UMUM</small></div>
+          <h2>Ringkasan</h2>
+          <p>Smart Car Rendang adalah mobil robot yang bisa maju, mundur, berbelok ke kiri dan kanan, berhenti, serta menyalakan lampu lewat perintah dari smartphone. ESP32 menjadi otak sistem dan memakai Bluetooth bawaannya untuk menerima perintah karakter (<code>F</code>, <code>B</code>, <code>L</code>, <code>R</code>, <code>S</code>, <code>W</code>) dari aplikasi remote yang dibuat dengan block programming. Dua motor DC digerakkan oleh driver TB6612FNG, sedangkan modul step-down LM2596 menjaga suplai tegangan ESP32 tetap aman dari baterai.</p>
+          <div class="chips"><span>ESP32</span><span>Bluetooth</span><span>TB6612FNG</span><span>Block programming</span></div>
+        </article>
+
+        <article class="doc-section" id="konteks">
+          <div class="section-index"><span>02</span><small>LATAR BELAKANG</small></div>
+          <h2>Konteks &amp; masalah</h2>
+          <p>Mobil robot yang dikendalikan dari jarak jauh membutuhkan komunikasi nirkabel, pengendali motor yang efisien, dan suplai daya yang stabil. Proyek ini menjawab tiga pertanyaan: bagaimana membangun smart car yang dikendalikan lewat Bluetooth, bagaimana mengendalikan dua motor DC dengan TB6612FNG, dan bagaimana memprogram ESP32 agar menerima serta menjalankan perintah pengguna. ESP32 dipilih karena Bluetooth-nya sudah terintegrasi sehingga tidak perlu modul tambahan dan rangkaian lebih ringkas.</p>
+        </article>
+
+        <article class="doc-section" id="peran">
+          <div class="section-index"><span>03</span><small>KONTRIBUSI</small></div>
+          <h2>Peran &amp; tanggung jawab saya</h2>
+          <p class="role-copy">Proyek ini dikerjakan berdua bersama Ida Putu Mahendra Subali. Cakupan pekerjaan kami meliputi perancangan sistem dan pembagian jalur daya, perakitan perangkat keras, pemrograman ESP32 dengan C++ di Arduino IDE, pembuatan aplikasi remote berbasis block code beserta antarmuka D-Pad, pengujian tiap perintah, dan penyusunan laporan.</p>
+        </article>
+
+        <article class="doc-section" id="hasil">
+          <div class="section-index"><span>04</span><small>HASIL PROYEK</small></div>
+          <h2>Hasil &amp; metrik</h2>
+          <p class="section-intro">Metrik keluaran yang dapat diverifikasi dari laporan dan dokumentasi proyek, disertai foto, poster, antarmuka aplikasi, dan block code sebagai bukti visual.</p>
+          <div class="metrics">
+            <div class="metric"><small>PERINTAH KENDALI</small><strong>6</strong><span>maju · mundur · kiri · kanan · berhenti · lampu</span></div>
+            <div class="metric"><small>SKENARIO UJI</small><strong>5</strong><span>semua sesuai hasil yang diharapkan</span></div>
+            <div class="metric"><small>JENIS KOMPONEN</small><strong>8</strong><span>ESP32 · driver · motor · step-down</span></div>
+          </div>
+
+          <figure class="site-capture shot-wide">
+            <a href="assets/images/foto-pameran.webp" target="_blank" rel="noopener noreferrer"><img src="assets/images/foto-pameran.webp" alt="Dua anggota tim berjaket biru memegang poster Remote Control Rendang dan prototipe mobil robot pickup putih berroda kuning di area pameran." width="1600" height="900" loading="lazy" decoding="async"></a>
+            <figcaption><span>01 / FOTO</span><strong>Tim dengan poster dan prototipe Smart Car Rendang</strong></figcaption>
+          </figure>
+
+          <div class="site-captures shot-pair" aria-label="Poster dan antarmuka aplikasi Smart Car Rendang">
+            <figure class="site-capture shot-portrait">
+              <a href="assets/images/poster.webp" target="_blank" rel="noopener noreferrer"><img src="assets/images/poster.webp" alt="Poster Remote Control Rendang berisi model kendaraan, sistem kontrol lewat aplikasi mobile, fitur kunci, komponen utama, dan cara mengoperasikan." width="746" height="1055" loading="lazy" decoding="async"></a>
+              <figcaption><span>02 / POSTER</span><strong>Poster Remote Control Rendang</strong></figcaption>
+            </figure>
+            <figure class="site-capture shot-portrait">
+              <a href="assets/images/ui-controller.webp" target="_blank" rel="noopener noreferrer"><img src="assets/images/ui-controller.webp" alt="Antarmuka aplikasi remote: tombol status koneksi di kiri atas, D-Pad empat arah, dan tombol lampu bulat di tengah." width="280" height="502" loading="lazy" decoding="async"></a>
+              <figcaption><span>03 / UI CONTROLLER</span><strong>Antarmuka D-Pad dan tombol lampu</strong></figcaption>
+            </figure>
+          </div>
+
+          <figure class="site-capture reach-capture">
+            <div class="reach-scroll"><a href="assets/images/block-code.webp" target="_blank" rel="noopener noreferrer"><img src="assets/images/block-code.webp" alt="Susunan block code aplikasi remote: koneksi Bluetooth, tombol arah dengan TouchDown mengirim F, B, L, R dan TouchUp mengirim S, serta tombol lampu mengirim W." width="852" height="430" loading="lazy" decoding="async"></a></div>
+            <figcaption><span>04 / BLOCK CODE</span><strong>Logika aplikasi: TouchDown mengirim arah, TouchUp mengirim S</strong></figcaption>
+          </figure>
+          <p class="capture-note">Foto diambil saat demonstrasi proyek. Antarmuka dan block code adalah tangkapan layar aplikasi remote buatan sendiri.</p>
+        </article>
+
+        <article class="doc-section" id="kendala">
+          <div class="section-index"><span>05</span><small>BATASAN</small></div>
+          <h2>Kendala &amp; keterbatasan</h2>
+          <ul class="limits"><li>Pengujian bersifat fungsional (perintah → gerak roda); belum ada pengukuran jangkauan Bluetooth, waktu respons, atau daya tahan baterai.</li><li>Kecepatan motor tetap di nilai PWM 220; belum ada pengaturan kecepatan dari aplikasi.</li><li>Kendali hanya lewat Bluetooth sehingga terbatas jangkauan sinyal, dan belum ada sensor penghindar rintangan.</li><li>Kode program tidak dipublikasikan di repositori; kode ESP32 lengkap ada di laporan.</li><li>Tampilan aplikasi masih sederhana dan belum memakai ikon atau aset grafis khusus.</li></ul>
+        </article>
+
+        <article class="doc-section" id="tautan">
+          <div class="section-index"><span>06</span><small>SUMBER PROYEK</small></div>
+          <h2>Proyek &amp; dokumentasi</h2>
+          <p class="section-intro">Video demo menunjukkan prototipe bekerja; laporan memuat penjelasan lengkap dan kode program. Proyek ini tidak memiliki repositori.</p>
+          <div class="source-links">
+            <a href="https://drive.google.com/file/d/1v3BYGxrh2esI_WV8bhBA9D4SPAYigymu/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span>01 / DEMO</span><strong>Demo Smart Car Rendang ↗</strong><small>Google Drive</small></a>
+            <a href="https://docs.google.com/document/d/1GoSoSdhn3lzpjj8oCPJ9NL4qwNMFkeG-/edit?usp=drive_link" target="_blank" rel="noopener noreferrer"><span>02 / DOKUMENTASI</span><strong>Laporan lengkap ↗</strong><small>Bab 1–5 · kode ESP32 · Google Docs</small></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer><span>SMART CAR RENDANG / DOKUMENTASI PROYEK</span><a href="#atas">Kembali ke atas ↑</a><span>2026</span></footer>
+</body>
+</html>
